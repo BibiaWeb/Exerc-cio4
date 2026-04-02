@@ -1,0 +1,39 @@
+import datetime
+
+def gerar_folha_pagamento():
+    print("--- Sistema de Folha de Pagamento - Concessionária ---")
+    
+    # Entradas de dados
+    nome = input("Nome completo do funcionário: ")
+    cpf = input("CPF (apenas números): ")
+    cargo = input("Cargo (ex: Vendedor, Gerente): ")
+    
+    try:
+        salario_base = float(input("Salário base (R$): "))
+        carros_vendidos = int(input("Quantidade de automóveis vendidos: "))
+        perc_comissao = float(input("Percentual de comissão por carro (%): "))
+        vale_transporte = float(input("Valor do Vale-Transporte (R$): "))
+        vale_alimentacao = float(input("Valor do Vale-Alimentação (R$): "))
+    except ValueError:
+        print("Erro: Por favor, insira números válidos.")
+        return
+
+    # Cálculos
+    comissao_total = (salario_base * (perc_comissao / 100)) * carros_vendidos
+    total_receber = salario_base + comissao_total + vale_transporte + vale_alimentacao
+    data_emissao = datetime.date.today().strftime("%d/%m/%Y")
+
+    # Saída formatada
+    print("\n" + "="*40)
+    print(f"{nome.upper()} | CPF: {cpf}")
+    print(f"CARGO: {cargo.upper()} | EMISSÃO: {data_emissao}")
+    print("="*40)
+    print(f"SALÁRIO BASE:                R$ {salario_base:,.2f}")
+    print(f"CARROS VENDIDOS:             {carros_vendidos}")
+    print(f"COMISSÃO POR CARRO:          {perc_comissao}%")
+    print(f"GANHO DE COMISSÃO:           R$ {comissao_total:,.2f}")
+    print(f"VALE TRANSPORTE:             R$ {vale_transporte:,.2f}")
+    print(f"VALE ALIMENTAÇÃO:            R$ {vale_alimentacao:,.2f}")
+    print("-" * 40)
+    print(f"TOTAL À RECEBER:             R$ {total_receber:,.2f}")
+    print("="*40)
